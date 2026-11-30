@@ -160,6 +160,9 @@ namespace $.$$ {
 			).x
 		}
 
+		override scale_limit_x() { return this.scale_limit().x }
+		override scale_limit_y() { return this.scale_limit().y }
+
 		override image_size() {
 			return this.$.$mol_one.$yuf_media_meta.size([ this.type(), this.url() ])
 		}
