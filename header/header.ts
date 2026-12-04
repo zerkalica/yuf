@@ -41,24 +41,29 @@ namespace $ {
 		count_prefer?: 'exact' | 'planned' | null
 		auth_token?: string | null // null - auth disabled
 		content_type?: string | null
+		accept?: string | null
+		body?: RequestInit['body'] | null
 	}
 
-	export function $yuf_header_std(init: $yuf_header_std_rec) {
+	export function $yuf_header_std(h: $yuf_header_std_rec) {
+		const deadline = h.deadline ?? undefined
+		const ct = h.content_type
 		return {
-			'Content-Type': ! init.content_type ? undefined : [init.content_type],
-			'Authorization': ! init.auth_token ? undefined : `Bearer ${init.auth_token}`,
-			'Range-Unit': ! init.count_prefer ? undefined : 'items',
-			'Prefer': ! init.count_prefer ? undefined : `count=${init.count_prefer}`,
-			'X-Request-ID': init.id === undefined ? $mol_guid() : init.id,
-			'X-Request-Deadline': typeof init.deadline === 'number' ? `${init.deadline.toFixed(0)}ms` : init.deadline,
-			'X-Client-ID': init.client_id || undefined,
+			'Content-Type': ct ? [ ct ] : ct === undefined ? content_type_from_body(h.body) : undefined,
+			'Accept': h.accept ? [ h.accept ] : h.accept === undefined ? 'application/json' : undefined,
+			'Authorization': h.auth_token ? `Bearer ${h.auth_token}` : undefined,
+			'Range-Unit': h.count_prefer ? 'items' : undefined,
+			'Prefer': h.count_prefer ? `count=${h.count_prefer}` : undefined,
+			'X-Request-ID': h.id === null ? undefined : ( h.id ?? $mol_guid() ),
+			'X-Request-Deadline': deadline ? `${deadline.toFixed(0)}ms` : undefined,
+			'X-Client-ID': h.client_id || undefined,
 		}
 	}
 
-	export function $yuf_header_content_type_from_body(body: unknown) {
-		if (body instanceof URLSearchParams) return 'application/x-www-form-urlencoded'
+	function content_type_from_body(body: unknown) {
+		if ( body instanceof URLSearchParams ) return 'application/x-www-form-urlencoded'
 		if ( typeof body === 'string' ) return 'application/json'
-		return null
+		return undefined
 	}
 
 }

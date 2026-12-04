@@ -9,6 +9,10 @@ namespace $ {
 
 	const Meta_response = $yuf_oids_response_data($yuf_oids_user_model_meta_dto)
 
+	const User_meta_response = $yuf_oids_response_data(rec({
+		userProfileMetadata: $yuf_oids_user_model_meta_dto
+	}))
+
 	const Role_rec = rec({
 		id: str,
 		name: nul(str),
@@ -226,12 +230,13 @@ namespace $ {
 
 		@ $mol_mem
 		profile_data(reset?: null) {
-			const url = this.is_admin()
-				? this.endpoint('metadata')
-				: this.endpoint('account', { userProfileMetadata: 'true' })
+			if (this.is_admin()) {
+				const res = this.response(this.endpoint('metadata'))
+				return Meta_response(res)
+			}
 
-			const res = this.response(url)
-			return Meta_response(res)
+			const res = this.response(this.endpoint('account', { userProfileMetadata: 'true' }))
+			return User_meta_response(res).userProfileMetadata
 		}
 
 		@ $mol_mem_key

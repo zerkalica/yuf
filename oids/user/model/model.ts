@@ -221,7 +221,7 @@ namespace $ {
 			return this.session().endpoint(k, params)
 		}
 		protected admin_user_url() { return `${this.endpoint('users')}/${this.id_actual || this.id()}` }
-		protected account_url() { return this.session().endpoint('account') }
+		protected account_url() { return this.session().endpoint('account', { userProfileMetadata: 'false' }) }
 		protected info_url() { return this.session().endpoint('userinfo') }
 
 		protected preloaded(next?: null) { return this.store().preloaded(this.id(), next) }

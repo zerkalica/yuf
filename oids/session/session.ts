@@ -394,6 +394,9 @@ namespace $ {
 		response(url: string, init?: Parameters<typeof $yuf_fetch>[1]) {
 			return this.$.$yuf_fetch(url, {
 				... init,
+				headers: {
+					'Accept': 'application/json'
+				},
 				client_id: init?.client_id === undefined ? this.client_id() : init.client_id,
 				auth_token: init?.auth_token === undefined ? reset => this.token_grab(reset) : null,
 			})
