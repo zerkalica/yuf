@@ -62,6 +62,13 @@ namespace $ {
 	type Group = NonNullable<typeof $yuf_oids_user_model_meta_dto.Value.groups>[9]
 	type User_data = typeof $yuf_oids_user_model_dto.Value
 
+	export type $yuf_oids_user_store_import_data = {
+		import?: User_data | null
+		to_create?: readonly User_data[] | null
+		to_update?: readonly User_data[] | null
+		profile_data?: Profile_data | null
+	}
+
 	function attr_meta_to_internal(attr: Metadata_attr): $yuf_form_attr_type {
 		const v = attr.validators
 		return {
@@ -541,7 +548,7 @@ namespace $ {
 		}
 
 		@ $mol_action
-		import_info(to_import: readonly User_data[]) {
+		import_info(to_import: readonly User_data[]): $yuf_oids_user_store_import_data {
 
 			const profile_prev = this.attrs()
 			const ids = this.ids({}) // preload
@@ -568,13 +575,13 @@ namespace $ {
 		}
 
 		@ $mol_action
-		import({ to_create, to_update, profile_data }: ReturnType<typeof this.import_info>) {
+		import({ to_create, to_update, profile_data }: $yuf_oids_user_store_import_data) {
 			if (profile_data) this.profile_update(profile_data)
-			const stat = this.users_create(to_create)
+			const stat = to_create && this.users_create(to_create)
 
-			const created_data = to_create.filter(next => next.credentials?.length && next.id)
+			const created_data = to_create?.filter(next => next.credentials?.length && next.id) ?? []
 			const created = $mol_error_fence<string[] | [Error]>(() => this.users_update(created_data), e => [ e ])
-			const updated = this.users_update(to_update)
+			const updated = to_update && this.users_update(to_update)
 			if (created[0] instanceof Error) throw created[0]
 
 			return { stat, updated, created: created as string[] }
