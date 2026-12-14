@@ -133,10 +133,10 @@ namespace $.$$ {
 
 		@ $mol_mem
 		override scale_limit() {
-			const limit = this.zoom_limit()
+			const zoom_limit = this.zoom_limit()
 			const scale = this.scale_default_by_size()
-			const min = scale.multed0(limit.min)
-			const max = scale.x * limit.max
+			const min = scale.multed0(zoom_limit.min)
+			const max = scale.x * zoom_limit.max
 
 			const size = this.image_size()
 			const gap = this.gap()

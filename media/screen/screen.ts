@@ -16,15 +16,23 @@ namespace $ {
 
 		static range(min: number, max: number) { return this.and([ this.width_min(min), this.width_max(max) ]) }
 
-		@ $mol_mem_key
-		static range_match([min, max]: [ min: number, max: number ]) {
-			$mol_wire_solid()
-			return this.$.$mol_media.match(this.range(min, max))
+		static ranges() { return {
+			pad_lo: [ 481, 767 ],
+			pad_hi: [ 768, 1024 ],
+			desktop: [ 1025, Infinity ]
+		} }
+
+		static less_query(key: keyof ReturnType<typeof this.ranges>) {
+			const [ min,  ] = this.ranges()[key]
+			return `(max-width: ${min - 1}px)`
+		}
+		static less(key: keyof ReturnType<typeof this.ranges>) { return this.$.$mol_media.match(this.less_query(key)) }
+
+		static bigger_query(key: Exclude<keyof ReturnType<typeof this.ranges>, 'desktop'>) {
+			const [ , max ] = this.ranges()[key]
+			return `(min-width: ${max + 1}px)`
 		}
 
-		static mobile() { return this.range_match([0, 480]) }
-		static pad_lo() { return this.range_match([481, 767]) }
-		static pad_hi() { return this.range_match([768, 1024]) }
-		static desktop() { return this.range_match([1025, Number.POSITIVE_INFINITY]) }
+		static bigger(key: Exclude<keyof ReturnType<typeof this.ranges>, 'desktop'>) { return this.$.$mol_media.match(this.bigger_query(key)) }
 	}
 }
