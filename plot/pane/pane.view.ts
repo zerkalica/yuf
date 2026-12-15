@@ -149,7 +149,7 @@ namespace $.$$ {
 		}
 
 		override zoom_default_factory() {
-			return this.scale_default_by_size().x
+			return this.scale_default_by_size('min').x
 		}
 
 		@ $mol_mem
