@@ -9,7 +9,7 @@ namespace $.$$ {
 		}
 
 		override bids() {
-			return this.form_fields().map(item => item.bids())
+			return this.form_fields().flatMap(item => item.bids())
 		}
 
 	}
