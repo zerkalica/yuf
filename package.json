@@ -1,6 +1,6 @@
 {
   "name": "yuf_docs",
-  "version": "0.0.20261226135802",
+  "version": "0.0.20261227141434",
   "exports": {
     "node": {
       "import": "./node.mjs",
